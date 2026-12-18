@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const axiosInstance = axios.create({
     // Always use relative path - nginx will proxy it
-    baseURL: '/api-proxy',
+    baseURL: import.meta.env.VITE_API_BASE_URL || '/api-proxy',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
@@ -32,7 +32,7 @@ axiosInstance.interceptors.response.use(
         // Handle 401 Unauthorized - redirect to login
         if (error.response?.status === 401) {
             localStorage.removeItem('session-id');
-            window.location.href = '/login';
+            window.location.href = `${import.meta.env.BASE_URL}login`;
         }
         return Promise.reject(error);
     }

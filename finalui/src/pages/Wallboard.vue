@@ -54,7 +54,8 @@ import { useApiData } from '@/composables/useApiData'
 import { formatDuration, getStatusText } from '@/utils/formatters'
 import { useTheme } from '@/composables/useTheme' // ✅ Import shared theme composable
 
-const WSHOST = 'wss://demo-openchs.bitz-itc.com:8384/ami/sync?c=-2'
+import { config as sipConfig } from '@/config/sip'
+const WSHOST = `${sipConfig.AMI_WS_URL}?c=-2`
 
 export default {
   name: 'App',
